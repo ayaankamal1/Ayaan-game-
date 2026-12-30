@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYAAN'S GAME</title>
+<style>
+body{margin:0;background:#111;color:white;font-family:Arial;text-align:center}
+h2{color:gold}
+canvas{width:100%;max-width:600px;background:#263b32;touch-action:none}
+button{padding:13px;margin:4px;border:0;border-radius:10px;background:gold;font-weight:bold}
+#controls{max-width:400px;margin:auto}
+</style>
+</head>
+<body>
+<h2>👑 AYAAN'S GAME</h2>
+<div id="choose">
+<p>Choose your character</p>
+<button onclick="start('boy')">👦 BOY</button>
+<button onclick="start('girl')">👧 GIRL</button>
+</div>
+<canvas id="game" width="600" height="600"></canvas>
+<div id="controls">
+<button onclick="move(0,-1)">⬆️</button><br>
+<button onclick="move(-1,0)">⬅️</button>
+<button onclick="move(0,1)">⬇️</button>
+<button onclick="move(1,0)">➡️</button><br>
+<button onclick="vehicle()">🚗 Change Vehicle</button>
+<button onclick="weather()">🌧️ Weather</button>
+<button onclick="night()">🌙 Day/Night</button>
+</div>
+<p id="info">Choose a character to start!</p>
+<script>
+const c=document.getElementById("game");
+const x=c.getContext("2d");
+let px=300,py=300,character="boy",vehicleType=0;
+let started=false,rain=false,dark=false;
+let cars=["Walking","Sports Car","Heavy Bike","Cycle","Luxury Car","Future Car"];
+function start(a){character=a;started=true;document.getElementById("choose").style.display="none";draw()}
+function move(dx,dy){
+if(!started)return;
+px=Math.max(20,Math.min(580,px+dx*18));
+py=Math.max(20,Math.min(580,py+dy*18));draw()
+}
+function vehicle(){vehicleType=(vehicleType+1)%cars.length;draw()}
+function weather(){rain=!rain;draw()}
+function night(){dark=!dark;draw()}
+function draw(){
+x.fillStyle=dark?"#101629":"#79a96b";x.fillRect(0,0,600,600);
+x.fillStyle="#555";x.fillRect(0,250,600,120);x.fillRect(250,0,120,600);
+x.strokeStyle="white";x.setLineDash([20,15]);x.lineWidth=3;
+x.beginPath();x.moveTo(0,310);x.lineTo(600,310);x.moveTo(310,0);x.lineTo(310,600);x.stroke();x.setLineDash([]);
+for(let i=0;i<12;i++){
+let bx=(i%4)*145+5,by=Math.floor(i/4)*190+5;
+if(bx>230&&bx<380)continue;
+x.fillStyle=dark?"#29334a":"#bd9870";
+x.fillRect(bx,by,65,65);
+x.fillStyle="#e8d9a8";x.fillRect(bx+12,by+12,12,12);
+x.fillRect(bx+38,by+12,12,12);
+}
+x.fillStyle="white";x.font="16px Arial";
+x.fillText("CITY",15,20);
+x.fillText("Vehicle: "+cars[vehicleType],15,45);
+x.fillStyle=vehicleType===0?(character==="boy"?"blue":"#ff69b4"):"#e6c02e";
+if(vehicleType===0){
+x.beginPath();x.arc(px,py,13,0,Math.PI*2);x.fill();
+x.fillStyle="white";x.fillText(character==="boy"?"👦":"👧",px-12,py+6);
+}else{
+x.fillStyle="#e6c02e";x.fillRect(px-19,py-12,38,24);
+x.fillStyle="#222";x.fillRect(px-12,py-16,9,5);x.fillRect(px+5,py-16,9,5);
+}
+if(rain){x.strokeStyle="#bdeaff";for(let i=0;i<100;i++){let rx=Math.random()*600,ry=Math.random()*600;x.beginPath();x.moveTo(rx,ry);x.lineTo(rx-4,ry+12);x.stroke()}}
+}
+draw();
+</script>
+</body>
+</html>
