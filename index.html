@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AYAAN'S GAME</title>
+<style>
+body{margin:0;background:#101522;color:white;text-align:center;font-family:Arial}
+h2{color:gold}
+canvas{width:100%;max-width:600px;background:#65945b;touch-action:none}
+button{padding:13px;margin:4px;border:0;border-radius:10px;background:gold;font-weight:bold}
+</style>
+</head>
+<body>
+<h2>👑 AYAAN'S GAME</h2>
+<div id="choose">
+<h3>Choose Character</h3>
+<button onclick="start('👦')">BOY</button>
+<button onclick="start('👧')">GIRL</button>
+</div>
+<canvas id="game" width="600" height="600"></canvas>
+<br>
+<button onclick="move(0,-20)">⬆️</button><br>
+<button onclick="move(-20,0)">⬅️</button>
+<button onclick="move(0,20)">⬇️</button>
+<button onclick="move(20,0)">➡️</button><br>
+<button onclick="vehicle()">🚗 Change Vehicle</button>
+<button onclick="weather()">🌧️ Rain</button>
+<button onclick="night()">🌙 Day/Night</button>
+<p id="info">Choose your character!</p>
+<script>
+const c=document.getElementById("game"),x=c.getContext("2d");
+let px=300,py=300,person="👦",v=0,rain=false,dark=false,started=false;
+let vehicles=["Walking","Sports Car","Heavy Bike","Cycle","Luxury Car","Future Car"];
+function start(p){person=p;started=true;document.getElementById("choose").style.display="none";draw()}
+function move(a,b){if(!started)return;px=Math.max(20,Math.min(580,px+a));py=Math.max(20,Math.min(580,py+b));draw()}
+function vehicle(){v=(v+1)%vehicles.length;draw()}
+function weather(){rain=!rain;draw()}
+function night(){dark=!dark;draw()}
+function draw(){
+x.fillStyle=dark?"#101629":"#79a96b";x.fillRect(0,0,600,600);
+x.fillStyle="#555";x.fillRect(0,250,600,120);x.fillRect(250,0,120,600);
+x.strokeStyle="white";x.setLineDash([20,15]);x.beginPath();x.moveTo(0,310);x.lineTo(600,310);x.moveTo(310,0);x.lineTo(310,600);x.stroke();x.setLineDash([]);
+for(let i=0;i<12;i++){
+let bx=(i%4)*145+5,by=Math.floor(i/4)*190+5;
+x.fillStyle=dark?"#29334a":"#bd9870";x.fillRect(bx,by,65,65);
+}
+x.fillStyle="white";x.font="18px Arial";x.fillText("AYAAN CITY",15,25);
+x.fillText("Vehicle: "+vehicles[v],15,50);
+x.font="30px Arial";
+x.fillText(v===0?person:"🚘",px-15,py+10);
+if(rain){x.strokeStyle="#bdeaff";for(let i=0;i<100;i++){let a=Math.random()*600,b=Math.random()*600;x.beginPath();x.moveTo(a,b);x.lineTo(a-4,b+12);x.stroke()}}
+document.getElementById("info").innerText="Vehicle: "+vehicles[v];
+}
+draw();
+</script>
+</body>
+</html>
